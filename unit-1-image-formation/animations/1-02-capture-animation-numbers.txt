@@ -1,0 +1,44 @@
+1-02 capture animation: numbers on screen (recomputed by make_capture_animation.py numbers)
+
+Step 3-4 bucket and ADC (full cell = 1.0 V, 8 bits): number = round(voltage / 1.0 V x 255)
+  R: 0.80 V -> 0.80 x 255 = 204.0 -> 204
+  G: 0.55 V -> 0.55 x 255 = 140.2 -> 140
+  B: 0.32 V -> 0.32 x 255 = 81.6 -> 82
+
+Step 5-6 mosaic (6x6, RGGB): red cells 9, green 18, blue 9
+  mosaic values (real coffee photo, crop rows/cols 20-25 of the 48x48 patch):
+    235 147 234 147 234 147
+    149  55 148  56 150  58
+    240 166 238 159 237 166
+    235 213 227 198 225 206
+    225 211 236 220 236 212
+     39  33  62  46  61  36
+
+Step 7 green at red cell (2, 2): (148 + 227 + 166 + 159) / 4 = 175.0 -> 175
+Step 8 red at blue cell (3, 3): (238 + 237 + 236 + 236) / 4 = 236.75 -> 237
+  full R plane:
+    235 235 234 234 234 234
+    238 237 236 236 236 236
+    240 239 238 238 237 237
+    233 235 237 237 237 237
+    225 231 236 236 236 236
+    225 231 236 236 236 236
+  full G plane:
+    148 147 147 147 148 147
+    149 153 148 151 150 154
+    183 166 175 159 175 166
+    235 210 227 208 225 201
+    162 211 180 220 180 212
+     39 104  62 114  61 137
+  full B plane:
+     55  55  56  56  57  58
+     55  55  56  56  57  58
+    134 134 131 127 130 132
+    213 213 206 198 202 206
+    123 123 123 122 122 121
+     33  33  40  46  41  36
+
+Step 9 join: pixel at (2, 2) = (R, G, B) = (238, 175, 131)
+Step 10 cable sends 238, 175, 131 in that order
+Step 11 sub-pixels glow to 238, 175, 131 (0 = off, 255 = fully on)
+Checks: mean |filled 6x6 - real 6x6| = 17.8 (< 20); mean |filled photo - real photo| = 0.021 (< 0.05)
