@@ -5,41 +5,51 @@ Supreme Knowledge Foundation (SKF) Group of Institutions.
 
 By **Shibdas Bhattacharya, Assistant Professor**, CSE Department, SKF.
 
-The materials follow the MAKAUT syllabus, unit by unit. Units are added as they are finished.
+The materials follow the MAKAUT syllabus and the SKF session plan: 36 one-hour lectures in 6 units.
 
-## Unit 1: Image formation and sensing
+## What is here
 
-### Animation: how a camera captures a colour photo (Lecture 2)
+Each unit folder has:
 
-[`1-02-capture-animation.mp4`](unit-1-image-formation/animations/1-02-capture-animation.mp4):
-102 seconds, 1920 × 1080, no sound (the teacher narrates).
-
-One coffee-cup photo and one pixel, (238, 175, 131), run through 12 steps:
-
-light → colour filter → bucket (voltage) → ADC (number 0–255) → Bayer mosaic → split into 3 planes →
-fill green → fill red and blue → join → cable to memory → 3 tiny lights per pixel → screen, then a recap.
-
-![Six key frames](unit-1-image-formation/animations/1-02-capture-animation-contact-sheet.png)
-
-| File | What it is |
+| Folder or file | What it is |
 |---|---|
-| `1-02-capture-animation.mp4` | the video |
-| `1-02-capture-animation-contact-sheet.png` | 6 key frames |
-| `1-02-capture-animation-storyboard.png` | all 12 steps and the recap as still frames |
-| `1-02-capture-animation-numbers.txt` | every number on screen, worked out and checked by the script |
-| `1-02-capture-animation-corrections.md` | review fixes and their status |
-| `code/make_capture_animation.py` | the script that draws the video (Python, matplotlib, scikit-image, ffmpeg) |
+| `slides/` | one deck per lecture, as PPTX (speaker notes on every slide) and PDF |
+| `animations/` | teaching videos (1920 × 1080, no sound), each with a 6-frame contact sheet, a numbers file and a corrections note |
+| `lesson-plan-corrections.md` | where the decks differ from the session plan, and what to check |
+| `sources.md` | books (with editions) and the source and licence of every real image |
 
-To rebuild: `cd unit-1-image-formation/animations/code && python3 make_capture_animation.py video`.
-The watermark is the lecturer's own photo drawn as edges; it is not included here, so the script skips it
-unless `WATERMARK_PHOTO` points to a photo.
+Every deck asks 3 MCQs with no answers first; the next slide, "Answers for self-check", gives each answer with a one-line reason.
+
+## Units and lectures
+
+| Unit | Lectures | Topics |
+|---|---|---|
+| [1 Image formation](unit-1-image-formation) | 1–3 | camera systems and lenses, image formation and sensing, cleaning, thresholding and counting |
+| [2 Edges, Hough, corners](unit-2-edges-hough-corners) | 4–9 | Sobel, Prewitt, Canny, judging edge detectors, Hough transform, Harris and Shi-Tomasi corners, practice problems |
+| [3 Segmentation, morphology, Fourier](unit-3-segmentation-morphology-fourier) | 10–12 | thresholding and regions, erosion, dilation, opening, closing, Fourier transform |
+| [4 Feature extraction](unit-4-feature-extraction) | 13–20 | shape, histogram, colour, texture and spectral features, CVIPtools lab, feature vectors, distance, scaling |
+| [5 Pattern analysis](unit-5-pattern-analysis) | 21–29 | K-Means, K-Medoids, Mixture of Gaussians, discriminant functions, Bayes, KNN, neural networks, PCA, LDA, ICA, non-parametric methods |
+| [6 Recent trends](unit-6-recent-trends) | 30–36 | activity recognition, computational photography, biometrics, case study, recap and revision |
+
+## Animations and interactive
+
+| Lecture | File | What it shows |
+|---|---|---|
+| 2 | [`1-02-capture-animation.mp4`](unit-1-image-formation/animations/1-02-capture-animation.mp4) | how a camera turns light into a colour photo, one pixel (238, 175, 131) all the way |
+| 3 | [`1-03-threshold-slider.html`](unit-1-image-formation/interactive/1-03-threshold-slider.html) | move the threshold and count the letters on a number plate (download and open in a browser; works offline) |
+| 6 | [`2-06-hough-animation.mp4`](unit-2-edges-hough-corners/animations/2-06-hough-animation.mp4) | 5 edge points vote for one line |
+| 11 | [`3-11-morphology-animation.mp4`](unit-3-segmentation-morphology-fourier/animations/3-11-morphology-animation.mp4) | erosion, then dilation (opening) on the coins photo |
+| 21 | [`5-21-kmeans-animation.mp4`](unit-5-pattern-analysis/animations/5-21-kmeans-animation.mp4) | K-Means on 12 pixels of the coffee photo, K = 3 |
+| 30 | [`6-30-activity-animation.mp4`](unit-6-recent-trends/animations/6-30-activity-animation.mp4) | motion between video frames turned into an activity label |
+
+The Lecture 2 animation script is in `unit-1-image-formation/animations/code/`. Its watermark is the lecturer's own photo drawn as edges;
+the photo is not included here, so the script skips it unless `WATERMARK_PHOTO` points to a photo.
 
 ## Sources
 
 Every real photo comes from scikit-image sample data with a free licence (CC0 or public domain).
-See [`unit-1-image-formation/sources.md`](unit-1-image-formation/sources.md).
+Each unit's `sources.md` lists the image sources and the books.
 
 ## Licence
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you may share and adapt these materials
-for non-commercial use, with credit to Shibdas Bhattacharya. The sample photos keep their own licences.
+See [LICENSE](LICENSE).

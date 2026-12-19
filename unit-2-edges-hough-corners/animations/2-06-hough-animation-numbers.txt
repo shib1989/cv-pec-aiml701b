@@ -1,0 +1,30 @@
+2-06 Hough animation: numbers on screen (recomputed by make_hough_animation.py numbers)
+
+Photo: scikit-image camera (512 x 512); edge map = Canny, sigma = 2. Box: x 300-440, y 280-420.
+5 edge pixels on the right tripod leg (photo coords -> box coords):
+  P1: (316, 335) -> (16, 55)
+  P2: (326, 355) -> (26, 75)
+  P3: (337, 375) -> (37, 95)
+  P4: (347, 395) -> (47, 115)
+  P5: (358, 415) -> (58, 135)
+
+rho = x cos(theta) + y sin(theta), rounded, for theta = 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165
+  P1:   16   30   41   50   56   57   55   49   40   28   14   -1
+  P2:   26   45   60   71   78   79   75   66   52   35   15   -6
+  P3:   37   60   80   93  101  101   95   82   64   41   15  -11
+  P4:   47   75   98  115  123  123  115   99   76   48   17  -16
+  P5:   58   91  118  136  146  145  135  115   88   54   17  -21
+  check: P1 at 45 deg = 16 x 0.707 + 55 x 0.707 = 50.2 -> 50
+
+Grid: theta columns 0..165 step 15; rho rows -30..150 step 10
+  after 1 point(s): max votes = 1, cells with a vote = 12
+  after 2 point(s): max votes = 2, cells with a vote = 22
+  after 5 point(s): max votes = 5, cells with a vote = 53
+  peak: theta = 150 deg, rho cell = 10 to 20, votes = 5; next best = 2
+  rho at 150 deg for P1..P5: 14, 15, 15, 17, 17
+  line drawn: theta = 150, rho = 15 (box) = -104.8 (photo)
+
+Whole photo (theta 0..179.5 step 0.5, rho step 1): 3 highest peaks
+  1: theta = 0.0 deg, rho = 296, votes = 213
+  2: theta = 152.0 deg, rho = -121, votes = 182
+  3: theta = 16.0 deg, rho = 364, votes = 161
